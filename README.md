@@ -132,7 +132,7 @@ QC inspectors log pass/fail results against incoming stock or finished goods dir
 
 ## Built On
 
-FloorPulse runs on [ERPNext](https://erpnext.com/) v15 and [Frappe](https://frappeframework.com/) v15 — battle-tested open-source ERP with built-in financials, inventory, HR, and CRM. The mobile front-end is a Flutter app (iOS + Android). The field-operations layer is a Frappe custom app that extends ERPNext rather than replacing it.
+FloorPulse runs on [ERPNext](https://erpnext.com/) v16 and [Frappe](https://frappeframework.com/) v16 — battle-tested open-source ERP with built-in financials, inventory, HR, and CRM. The mobile front-end is a Flutter app (iOS + Android). The field-operations layer is a Frappe custom app that extends ERPNext rather than replacing it.
 
 ---
 

@@ -1,5 +1,5 @@
-# Custom ERPNext v15 image with the floorpulse app bundled in
-FROM frappe/erpnext:version-15
+# Custom ERPNext v16.62 image with the floorpulse app bundled in
+FROM frappe/erpnext:v16.62.0
 
 USER root
 

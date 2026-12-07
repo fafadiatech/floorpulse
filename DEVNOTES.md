@@ -159,12 +159,12 @@ make bench CMD="doctor"   # expect "Workers online: 2"
 The FloorPulse app is **copied into the image** (`Dockerfile` `COPY …/apps/floorpulse`). Changing files under `backend/floorpulse` (including `patches.txt`) does not affect running containers until you rebuild:
 
 ```bash
-docker build -t floorpulse-erpnext:v15 .
+docker build -t floorpulse-erpnext:v16.62 .
 docker compose --project-name floorpulse up -d --force-recreate --no-deps \
   backend websocket queue-short queue-long scheduler frontend
 ```
 
-`make build` does the same image build with `--no-cache`. `patches.txt` must include both Frappe v15 sections or `bench new-site` / `install-app floorpulse` fails with `KeyError: 'pre_model_sync'`:
+`make build` does the same image build with `--no-cache`. `patches.txt` must include both Frappe v16 sections or `bench new-site` / `install-app floorpulse` fails with `KeyError: 'pre_model_sync'`:
 
 ```
 [pre_model_sync]
@@ -292,7 +292,7 @@ File / photo / signature: `POST /api/method/upload_file` then set the Attach fie
 
 Do not reimplement stock/manufacturing posting in FloorPulse. Call these from Flutter or from the thin wrappers below.
 
-| Flow | Existing method (ERPNext v15) |
+| Flow | Existing method (ERPNext v16) |
 |---|---|
 | GRN from PO | `erpnext.buying.doctype.purchase_order.purchase_order.make_purchase_receipt` then Resource PUT lines (qty/batch) then `frappe.client.submit` |
 | Material issue / put-away / transfer | Resource POST **Stock Entry** (`Material Issue` / `Material Transfer`) then submit |
@@ -303,7 +303,7 @@ Do not reimplement stock/manufacturing posting in FloorPulse. Call these from Fl
 | Stock balance | Query Report **Stock Ledger** / **Stock Balance** |
 | Consume spares | Asset Repair `consumed_items` via Resource, or Material Request if qty = 0 |
 
-**E-way bill:** the image is `frappe/erpnext:version-15` only — no `india_compliance`. GSTN generate/print is out of scope until that app is added. The Flutter e-way screen stays mock.
+**E-way bill:** the image is `frappe/erpnext:v16.62.0` only — no `india_compliance`. GSTN generate/print is out of scope until that app is added. The Flutter e-way screen stays mock.
 
 ### API implementation plan
 
@@ -798,7 +798,7 @@ Naive field copies will fail. Remap; do not invent endpoints.
 
 ### Out of scope (stay mock)
 
-- E-way bill (`frappe/erpnext:version-15` has no `india_compliance`)
+- E-way bill (`frappe/erpnext:v16.62.0` has no `india_compliance`)
 - Flutter coming-soon *snackbars* (scorecard, calibration, hold/release UI, returns, subcontracting, **new** quote/lead, complaints, notifications list, Profile / Settings / Help, Reschedule PM, evidence photo capture). Quote and lead **lists** already exist and are in Phase 7. DocTypes exist; wire Resource when those UIs are in scope.
 - Offline batch sync — defer until Resource CRUD is live online
 - Memo voice transcription (no STT on the backend)

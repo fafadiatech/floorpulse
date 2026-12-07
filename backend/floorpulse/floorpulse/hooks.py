@@ -4,9 +4,24 @@ app_publisher = "Fafadia Tech"
 app_description = "ERPNext backend for FloorPulse — field operations platform for sales, maintenance, warehouse, and QC"
 app_email = "sidharth@fafadiatech.com"
 app_license = "MIT"
+app_logo_url = "/assets/floorpulse/images/logo.png"
+app_home = "/desk/floorpulse"
 
 # Required Apps
 # required_apps = ["erpnext"]
+
+# Apps
+# ------------------
+# Shows FloorPulse as its own tile on the v16 Desktop apps screen; without this
+# hook the screen only lists Framework and ERPNext.
+add_to_apps_screen = [
+	{
+		"name": app_name,
+		"logo": app_logo_url,
+		"title": app_title,
+		"route": app_home,
+	}
+]
 
 # Installation
 # ------------

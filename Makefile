@@ -11,7 +11,7 @@ COMPOSE      := docker compose --project-name $(PROJECT_NAME) -f docker-compose.
 
 help:
 	@echo ""
-	@echo "  FloorPulse — ERPNext v15 Dev Environment"
+	@echo "  FloorPulse — ERPNext v16.62 Dev Environment"
 	@echo "  ========================================="
 	@echo ""
 	@echo "  First-time setup:"
